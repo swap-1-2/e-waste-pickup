@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Pickup - EcoScrap</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <div class="logo">
+                    <h1>♻️ EcoScrap</h1>
+                </div>
+                <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">☰</button>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="booking.html" class="active">Book Pickup</a></li>
+                    <li><a href="index.html#how-it-works">How It Works</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="booking-section">
+            <div class="container">
+                <h2>Schedule Your E-Waste Pickup</h2>
+                <p class="subtitle">Fill in the details below and we'll collect your items at your doorstep</p>
+
+                <div class="booking-container">
+                    <form id="bookingForm" class="booking-form">
+                        <!-- Personal Information -->
+                        <div class="form-section">
+                            <h3>Personal Information</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="fullName">Full Name *</label>
+                                    <input type="text" id="fullName" name="fullName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone">Phone Number *</label>
+                                    <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="email">Email Address *</label>
+                                    <input type="email" id="email" name="email" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Address Information -->
+                        <div class="form-section">
+                            <h3>Pickup Address</h3>
+                            <div class="form-group">
+                                <label for="address">Street Address *</label>
+                                <textarea id="address" name="address" rows="3" required></textarea>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="city">City *</label>
+                                    <input type="text" id="city" name="city" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="state">State *</label>
+                                    <input type="text" id="state" name="state" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="pincode">Pincode *</label>
+                                    <input type="text" id="pincode" name="pincode" pattern="[0-9]{6}" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Appliance Details -->
+                        <div class="form-section">
+                            <h3>Appliance Details</h3>
+                            <div id="applianceList">
+                                <div class="appliance-item">
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="applianceType0">Appliance Type *</label>
+                                            <select id="applianceType0" name="applianceType0" required>
+                                                <option value="">Select Type</option>
+                                                <option value="mobile">Mobile Phone</option>
+                                                <option value="laptop">Laptop</option>
+                                                <option value="desktop">Desktop PC</option>
+                                                <option value="tv">Television</option>
+                                                <option value="monitor">Monitor</option>
+                                                <option value="printer">Printer</option>
+                                                <option value="refrigerator">Refrigerator</option>
+                                                <option value="washing-machine">Washing Machine</option>
+                                                <option value="microwave">Microwave</option>
+                                                <option value="ac">Air Conditioner</option>
+                                                <option value="iron">Iron</option>
+                                                <option value="toaster">Toaster</option>
+                                                <option value="gaming-console">Gaming Console</option>
+                                                <option value="other">Other</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="brand0">Brand</label>
+                                            <input type="text" id="brand0" name="brand0">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="quantity0">Quantity *</label>
+                                            <input type="number" id="quantity0" name="quantity0" min="1" value="1" required>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="condition0">Condition</label>
+                                        <select id="condition0" name="condition0">
+                                            <option value="working">Working</option>
+                                            <option value="partially-working">Partially Working</option>
+                                            <option value="not-working">Not Working</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" class="add-appliance-btn" onclick="addAppliance()">+ Add Another Appliance</button>
+                        </div>
+
+                        <!-- Pickup Schedule -->
+                        <div class="form-section">
+                            <h3>Pickup Schedule</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="pickupDate">Preferred Date *</label>
+                                    <input type="date" id="pickupDate" name="pickupDate" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="pickupTime">Preferred Time Slot *</label>
+                                    <select id="pickupTime" name="pickupTime" required>
+                                        <option value="">Select Time</option>
+                                        <option value="9-12">9:00 AM - 12:00 PM</option>
+                                        <option value="12-3">12:00 PM - 3:00 PM</option>
+                                        <option value="3-6">3:00 PM - 6:00 PM</option>
+                                        <option value="6-9">6:00 PM - 9:00 PM</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Additional Notes -->
+                        <div class="form-section">
+                            <h3>Additional Information</h3>
+                            <div class="form-group">
+                                <label for="notes">Special Instructions (Optional)</label>
+                                <textarea id="notes" name="notes" rows="3" placeholder="Any special instructions for our pickup team..."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Estimated Reward -->
+                        <div class="reward-estimate">
+                            <h3>Estimated Reward</h3>
+                            <p class="estimate-value" id="estimatedReward">₹0 - ₹500</p>
+                            <p class="estimate-note">*Final reward will be calculated after inspection</p>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="submit-btn">Schedule Pickup</button>
+                            <button type="reset" class="reset-btn">Clear Form</button>
+                        </div>
+                    </form>
+
+                    <!-- Booking Summary (appears after submission) -->
+                    <div id="bookingSummary" class="booking-summary" style="display: none;">
+                        <div class="success-icon">✓</div>
+                        <h2>Pickup Scheduled Successfully!</h2>
+                        <p>Your booking ID is: <strong id="bookingId"></strong></p>
+                        <p>We'll send a confirmation message to your phone and email.</p>
+                        <p class="tracking-note">📱 <strong>Save your Booking ID</strong> to track your pickup status. You can call us at <strong>1800-123-4567</strong> with your booking ID for updates.</p>
+                        <div class="summary-actions">
+                            <button onclick="resetBooking()" class="book-another-btn">Book Another Pickup</button>
+                            <button onclick="window.location.href='index.html'" class="view-dashboard-btn">Go to Home</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p class="copyright">&copy; 2025 EcoScrap. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-bottom-nav">
+        <a href="index.html" class="nav-item">
+            <span class="icon">🏠</span>
+            <span class="label">Home</span>
+        </a>
+        <a href="booking.html" class="nav-item active">
+            <span class="icon">📅</span>
+            <span class="label">Book</span>
+        </a>
+        <a href="index.html#how-it-works" class="nav-item">
+            <span class="icon">ℹ️</span>
+            <span class="label">Info</span>
+        </a>
+        <a href="index.html#contact" class="nav-item">
+            <span class="icon">📞</span>
+            <span class="label">Contact</span>
+        </a>
+    </nav>
+
+    <script src="js/main.js"></script>
+    <script src="js/booking.js"></script>
+</body>
+</html>

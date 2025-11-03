@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dashboard - EcoScrap</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <div class="logo">
+                    <h1>♻️ EcoScrap</h1>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="booking.html">Book Pickup</a></li>
+                    <li><a href="dashboard.html" class="active">My Dashboard</a></li>
+                    <li><a href="index.html#how-it-works">How It Works</a></li>
+                    <li><a href="index.html#rewards">Rewards</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+                <button class="login-btn" onclick="logout()">Logout</button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="dashboard-section">
+            <div class="container">
+                <div class="dashboard-header">
+                    <h2>Welcome, <span id="userName">User</span>!</h2>
+                    <p>Track your pickups, rewards, and environmental impact</p>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">📦</div>
+                        <h3 id="totalPickups">0</h3>
+                        <p>Total Pickups</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">💰</div>
+                        <h3 id="totalRewards">₹0</h3>
+                        <p>Total Rewards Earned</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">♻️</div>
+                        <h3 id="totalItems">0</h3>
+                        <p>Items Recycled</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🌱</div>
+                        <h3 id="carbonSaved">0 kg</h3>
+                        <p>CO2 Saved</p>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <button class="action-btn" onclick="window.location.href='booking.html'">
+                        <span>📅</span> Schedule New Pickup
+                    </button>
+                    <button class="action-btn" onclick="showRewardsModal()">
+                        <span>🎁</span> Redeem Rewards
+                    </button>
+                    <button class="action-btn" onclick="downloadCertificate()">
+                        <span>📜</span> Download Certificate
+                    </button>
+                </div>
+
+                <!-- Tabs -->
+                <div class="dashboard-tabs">
+                    <button class="tab-btn active" onclick="switchTab('pickups')">My Pickups</button>
+                    <button class="tab-btn" onclick="switchTab('rewards')">Rewards History</button>
+                    <button class="tab-btn" onclick="switchTab('profile')">Profile Settings</button>
+                </div>
+
+                <!-- Tab Content -->
+                <div class="tab-content">
+                    <!-- Pickups Tab -->
+                    <div id="pickupsTab" class="tab-pane active">
+                        <div class="section-header">
+                            <h3>Recent Pickups</h3>
+                            <select id="filterStatus" onchange="filterPickups()">
+                                <option value="all">All Status</option>
+                                <option value="pending">Pending</option>
+                                <option value="scheduled">Scheduled</option>
+                                <option value="completed">Completed</option>
+                                <option value="cancelled">Cancelled</option>
+                            </select>
+                        </div>
+                        
+                        <div id="pickupsList" class="pickups-list">
+                            <!-- Pickups will be loaded here dynamically -->
+                            <div class="empty-state">
+                                <p>No pickups found. Schedule your first pickup today!</p>
+                                <button onclick="window.location.href='booking.html'" class="cta-button">Schedule Pickup</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Rewards Tab -->
+                    <div id="rewardsTab" class="tab-pane">
+                        <div class="rewards-balance">
+                            <h3>Available Balance</h3>
+                            <div class="balance-card">
+                                <div class="balance-item">
+                                    <span>Cash Balance</span>
+                                    <strong id="cashBalance">₹0</strong>
+                                </div>
+                                <div class="balance-item">
+                                    <span>Reward Points</span>
+                                    <strong id="pointsBalance">0</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h3>Transaction History</h3>
+                        <div id="rewardsHistory" class="rewards-history">
+                            <div class="empty-state">
+                                <p>No rewards earned yet. Start recycling to earn rewards!</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Profile Tab -->
+                    <div id="profileTab" class="tab-pane">
+                        <form id="profileForm" class="profile-form">
+                            <div class="form-section">
+                                <h3>Personal Information</h3>
+                                <div class="form-group">
+                                    <label for="profileName">Full Name</label>
+                                    <input type="text" id="profileName" name="profileName">
+                                </div>
+                                <div class="form-group">
+                                    <label for="profileEmail">Email</label>
+                                    <input type="email" id="profileEmail" name="profileEmail">
+                                </div>
+                                <div class="form-group">
+                                    <label for="profilePhone">Phone</label>
+                                    <input type="tel" id="profilePhone" name="profilePhone">
+                                </div>
+                            </div>
+
+                            <div class="form-section">
+                                <h3>Default Address</h3>
+                                <div class="form-group">
+                                    <label for="profileAddress">Street Address</label>
+                                    <textarea id="profileAddress" name="profileAddress" rows="3"></textarea>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="profileCity">City</label>
+                                        <input type="text" id="profileCity" name="profileCity">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="profilePincode">Pincode</label>
+                                        <input type="text" id="profilePincode" name="profilePincode">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="submit-btn">Update Profile</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Rewards Modal -->
+    <div id="rewardsModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeRewardsModal()">&times;</span>
+            <h2>Redeem Rewards</h2>
+            <div class="redeem-options">
+                <div class="redeem-card">
+                    <h3>Transfer to Bank</h3>
+                    <p>Minimum: ₹500</p>
+                    <button class="redeem-btn" onclick="redeemCash()">Redeem</button>
+                </div>
+                <div class="redeem-card">
+                    <h3>Amazon Voucher</h3>
+                    <p>1000 points = ₹100</p>
+                    <button class="redeem-btn" onclick="redeemVoucher('amazon')">Redeem</button>
+                </div>
+                <div class="redeem-card">
+                    <h3>Flipkart Voucher</h3>
+                    <p>1000 points = ₹100</p>
+                    <button class="redeem-btn" onclick="redeemVoucher('flipkart')">Redeem</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p class="copyright">&copy; 2025 EcoScrap. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

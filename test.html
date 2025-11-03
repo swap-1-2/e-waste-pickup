@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 40px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+        }
+        .test-box {
+            background: white;
+            color: #333;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .success { color: green; font-weight: bold; }
+        .error { color: red; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>🧪 EcoScrap Test Page</h1>
+    
+    <div class="test-box">
+        <h2>File Path Tests</h2>
+        <p id="css-test">CSS Loading: <span class="error">Testing...</span></p>
+        <p id="js-test">JavaScript Loading: <span class="error">Testing...</span></p>
+    </div>
+
+    <div class="test-box">
+        <h2>Quick Links</h2>
+        <ul>
+            <li><a href="index.html">Home Page</a></li>
+            <li><a href="booking.html">Booking Page</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="login.html">Login</a></li>
+        </ul>
+    </div>
+
+    <script>
+        // Test if JS is working
+        document.getElementById('js-test').innerHTML = 'JavaScript Loading: <span class="success">✓ Working!</span>';
+        
+        // Test CSS
+        const testEl = document.createElement('div');
+        testEl.style.display = 'none';
+        document.body.appendChild(testEl);
+        const bgColor = window.getComputedStyle(document.body).backgroundColor;
+        
+        console.log('Background color:', bgColor);
+        console.log('Current location:', window.location.href);
+        console.log('Files should be relative to:', window.location.origin);
+    </script>
+</body>
+</html>
